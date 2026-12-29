@@ -1,0 +1,35 @@
+Bitte führe genau den folgenden Befehl mit deinem Befehlswerkzeug auf dem Server aus (so wie bei den früheren Aufträgen). Er aktualisiert vier Dateien von tangokompass.de und sichert sie vorher. Ändere den Befehl nicht, kürze ihn nicht und führe nichts anderes aus. Zeig mir danach die vollständige Ausgabe.
+
+python3 - <<'PY'
+import hashlib, os, shutil, sys, urllib.request
+URL = "https://raw.githubusercontent.com/rolandgirards-cmd/tangokompass-pakete/pakete/umzug-tango-marburg-2026-12-29/"
+TK = os.path.expanduser("~/domains/tangokompass.de/public_html/")
+TM = os.path.expanduser("~/domains/tango-marburg.de/public_html/")
+def sha(b): return hashlib.sha256(b).hexdigest()
+def lies(p):
+    with open(p, "rb") as f: return f.read()
+def hole(pfad, summe):
+    d = urllib.request.urlopen(URL + pfad, timeout=60).read()
+    if sha(d) != summe: sys.exit("ABBRUCH: Download stimmt nicht: " + pfad)
+    return d
+def schreib(p, d):
+    with open(p, "wb") as f: f.write(d)
+    if lies(p) != d: sys.exit("FEHLER beim Schreiben: " + p)
+    print("geschrieben:", p, len(d), "Bytes")
+def sichere(p, bak):
+    if os.path.exists(bak): sys.exit("ABBRUCH: Sicherung existiert schon: " + bak)
+    shutil.copy2(p, bak)
+    if lies(bak) != lies(p): sys.exit("ABBRUCH: Sicherung fehlerhaft: " + bak)
+    print("Sicherung:", bak)
+LISTE = [('index.html', '9398abb29fe24d40414b705f442b24d2a560bdaef8b43850530a49e3c53f3e4c', '9aea4b82fe8fa2a642ff0f68e66d68c449f43b9872562846845ea6338098c6cb'), ('marburg-stadtfuehrer-vor-ort/index.html', 'fb78c6d82e7b03970ebaae8a221e4fdbbed690e7cc71a26e64baf784bc6d7b39', '190f88051d0828a90058fbdef69b9f45594a46a8866eaeda1323a5a302107080'), ('termine/stadt/marburg/index.html', 'c4708247983bb015a393a3c22fa8f4c4182c83a71fdab06c4447075a83aaff24', '3f804f58cb38464ab9f3f1efc1122d3cc474511636ce67a7b52a7ed79cf2a2e4'), ('sitemap.xml', '8026df668047bc7468c9216bf7ab339ece7351dbbaeb1eeedf2cf3c4e0427352', '23f194d2e97f28868deb511ec3cf4827cfd199e65e5e7e805df88d2fabdbd30f')]
+for p, alt, neu in LISTE:
+    if sha(lies(TK + p)) != alt: sys.exit("ABBRUCH: Datei ist anders als erwartet: " + p + ". Nichts geaendert.")
+daten = [(p, hole(p, neu)) for p, alt, neu in LISTE]
+for p, d in daten:
+    stamm, endung = os.path.splitext(TK + p)
+    sichere(TK + p, stamm + ".vor-umzug-2026-12-29" + endung + ".bak")
+for p, d in daten: schreib(TK + p, d)
+print("FERTIG")
+PY
+
+Wenn die Ausgabe FERTIG zeigt: Leere danach bitte den CDN-Cache von tangokompass.de. Falls du für diese Aufträge den SSH-Zugang oder log_errors eingeschaltet hast, schalte beides wieder aus. Sonst nichts ändern.

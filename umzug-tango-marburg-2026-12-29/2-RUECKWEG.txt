@@ -1,0 +1,28 @@
+Bitte führe genau den folgenden Befehl mit deinem Befehlswerkzeug auf dem Server aus (so wie bei den früheren Aufträgen). Er stellt beide .htaccess-Dateien aus der Sicherung wieder her. Ändere den Befehl nicht, kürze ihn nicht und führe nichts anderes aus. Zeig mir danach die vollständige Ausgabe.
+
+python3 - <<'PY'
+import hashlib, os, shutil, sys, urllib.request
+URL = "https://raw.githubusercontent.com/rolandgirards-cmd/tangokompass-pakete/pakete/umzug-tango-marburg-2026-12-29/"
+TK = os.path.expanduser("~/domains/tangokompass.de/public_html/")
+TM = os.path.expanduser("~/domains/tango-marburg.de/public_html/")
+def sha(b): return hashlib.sha256(b).hexdigest()
+def lies(p):
+    with open(p, "rb") as f: return f.read()
+def hole(pfad, summe):
+    d = urllib.request.urlopen(URL + pfad, timeout=60).read()
+    if sha(d) != summe: sys.exit("ABBRUCH: Download stimmt nicht: " + pfad)
+    return d
+def schreib(p, d):
+    with open(p, "wb") as f: f.write(d)
+    if lies(p) != d: sys.exit("FEHLER beim Schreiben: " + p)
+    print("geschrieben:", p, len(d), "Bytes")
+def sichere(p, bak):
+    if os.path.exists(bak): sys.exit("ABBRUCH: Sicherung existiert schon: " + bak)
+    shutil.copy2(p, bak)
+    if lies(bak) != lies(p): sys.exit("ABBRUCH: Sicherung fehlerhaft: " + bak)
+    print("Sicherung:", bak)
+for p in (TM + ".htaccess", TK + ".htaccess"): schreib(p, lies(p + ".vor-umzug-2026-12-29.bak"))
+print("FERTIG")
+PY
+
+Leere danach bitte den CDN-Cache von tango-marburg.de und tangokompass.de. Sonst nichts ändern.
