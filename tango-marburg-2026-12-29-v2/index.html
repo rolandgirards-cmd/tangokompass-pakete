@@ -36,7 +36,7 @@
      "@type": "CourseInstance",
      "courseMode": "Onsite",
      "startDate": "2027-02-22",
-     "endDate": "2027-04-26",
+     "endDate": "2027-05-10",
      "courseSchedule": {
       "@type": "Schedule",
       "repeatFrequency": "P1W",
@@ -133,7 +133,7 @@
      "@type": "CourseInstance",
      "courseMode": "Onsite",
      "startDate": "2027-02-22",
-     "endDate": "2027-04-26",
+     "endDate": "2027-05-10",
      "courseSchedule": {
       "@type": "Schedule",
       "repeatFrequency": "P1W",
@@ -387,7 +387,7 @@ footer a{color:inherit}
 .gesuch .meta{color:var(--muted);font-size:.95rem}
 .gesuch .tag{display:inline-block;margin:0 0 .5rem;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;background:var(--red);color:var(--on-red);padding:.15rem .5rem}
 .boerse .note{color:var(--muted);font-size:.95rem;text-align:center;margin:1rem 0 0}
-.dates li.offen{border-style:dashed;border-color:var(--red)}
+.dates .note b{color:var(--fg)}
 .dates .note{max-width:62ch;margin-left:auto;margin-right:auto}
 .teachers a,.laufend a{color:var(--red);font-weight:600}
 .laufend{border-top:1px solid var(--line);margin-top:clamp(32px,5vw,56px);padding-top:clamp(32px,5vw,56px)}
@@ -431,7 +431,7 @@ footer a{color:inherit}
 <section class="courses" id="kurse">
   <div class="wrap">
     <h2>Neue Kurse ab 22. Februar 2027</h2>
-    <p class="sub">Jeden Montag, 10 Termine bis 26. April</p>
+    <p class="sub">Jeden Montag, 10 Termine bis 10. Mai</p>
     <div class="cards">
       <div class="card"><h3>Anfänger</h3><p class="time">18:00 – 19:15 Uhr</p><div class="partner wunsch" role="radiogroup" aria-label="Was möchtest du?"><span>Ich möchte:</span><label><input type="radio" name="w-anf" value="stunde" checked> zur ersten Stunde kommen</label><label><input type="radio" name="w-anf" value="frage"> erst mal eine Frage stellen</label><label><input type="radio" name="w-anf" value="anmelden"> mich für den Kurs anmelden</label></div><div class="partner tp" role="radiogroup" aria-label="Tanzpartner oder Tanzpartnerin"><span>Tanzpartner/in:</span><label><input type="radio" name="p-anf" value="habe ich"> habe ich</label><label><input type="radio" name="p-anf" value="suche ich noch"> suche ich noch</label></div><a class="btn" data-k="anf" data-via="mail" href="mailto:RolandGirards@gmail.com?subject=Erste%20Stunde%20Anf%C3%A4ngerkurs%20am%2022.02.&amp;body=Hallo%20Roland%2C%0A%0Aich%20m%C3%B6chte%20am%20Montag%2C%2022.02.%2C%20zur%20ersten%20Stunde%20des%20Anf%C3%A4ngerkurses%20(18%3A00%20Uhr)%20kommen.%0A%0AName%3A%20%0ATelefon%3A%20%0A%0AViele%20Gr%C3%BC%C3%9Fe">Per E-Mail schreiben</a><a class="wa" data-k="anf" data-via="wa" href="https://wa.me/4917622616798?text=Hallo%20Roland%2C%20ich%20m%C3%B6chte%20am%20Montag%2C%2022.02.%2C%20zur%20ersten%20Stunde%20des%20Anf%C3%A4ngerkurses%20(18%3A00%20Uhr)%20kommen.%0A%0AName%3A%20" target="_blank" rel="noopener">oder per WhatsApp schreiben</a></div>
       <div class="card"><h3>Fortgeschrittene</h3><p class="time">19:15 – 20:45 Uhr</p><div class="partner wunsch" role="radiogroup" aria-label="Was möchtest du?"><span>Ich möchte:</span><label><input type="radio" name="w-fort" value="stunde" checked> zur ersten Stunde kommen</label><label><input type="radio" name="w-fort" value="frage"> erst mal eine Frage stellen</label><label><input type="radio" name="w-fort" value="anmelden"> mich für den Kurs anmelden</label></div><div class="partner tp" role="radiogroup" aria-label="Tanzpartner oder Tanzpartnerin"><span>Tanzpartner/in:</span><label><input type="radio" name="p-fort" value="habe ich"> habe ich</label><label><input type="radio" name="p-fort" value="suche ich noch"> suche ich noch</label></div><a class="btn" data-k="fort" data-via="mail" href="mailto:RolandGirards@gmail.com?subject=Erste%20Stunde%20Fortgeschrittenenkurs%20am%2022.02.&amp;body=Hallo%20Roland%2C%0A%0Aich%20m%C3%B6chte%20am%20Montag%2C%2022.02.%2C%20zur%20ersten%20Stunde%20des%20Fortgeschrittenenkurses%20(19%3A15%20Uhr)%20kommen.%0A%0AName%3A%20%0ATelefon%3A%20%0A%0AViele%20Gr%C3%BC%C3%9Fe">Per E-Mail schreiben</a><a class="wa" data-k="fort" data-via="wa" href="https://wa.me/4917622616798?text=Hallo%20Roland%2C%20ich%20m%C3%B6chte%20am%20Montag%2C%2022.02.%2C%20zur%20ersten%20Stunde%20des%20Fortgeschrittenenkurses%20(19%3A15%20Uhr)%20kommen.%0A%0AName%3A%20" target="_blank" rel="noopener">oder per WhatsApp schreiben</a></div>
@@ -443,10 +443,10 @@ footer a{color:inherit}
     <div class="dates">
       <h3>Termine der neuen Kurse 2027</h3>
       <ol>
-        <li><b>1</b>22.02.</li><li><b>2</b>01.03.</li><li><b>3</b>08.03.</li><li><b>4</b>15.03.</li><li class="offen"><b>5</b>22.03.*</li>
-        <li class="offen"><b>6</b>29.03.*</li><li><b>7</b>05.04.</li><li><b>8</b>12.04.</li><li><b>9</b>19.04.</li><li><b>10</b>26.04.</li>
+        <li><b>1</b>22.02.</li><li><b>2</b>01.03.</li><li><b>3</b>08.03.</li><li><b>4</b>15.03.</li><li><b>5</b>05.04.</li>
+        <li><b>6</b>12.04.</li><li><b>7</b>19.04.</li><li><b>8</b>26.04.</li><li><b>9</b>03.05.</li><li><b>10</b>10.05.</li>
       </ol>
-      <p class="note">* Der 22. März liegt in den hessischen Osterferien, der 29. März ist Ostermontag. Ob der Kurs an diesen beiden Tagen stattfindet, steht noch nicht fest. Ich gebe es hier bekannt.</p>
+      <p class="note"><b>Kein Kurs am 22. März</b> (hessische Osterferien) <b>und am 29. März</b> (Ostermontag).</p>
     </div>
     <div class="laufend" id="laufende-kurse">
       <h2>Laufende Kurse bis 8. Februar 2027</h2>
