@@ -1,0 +1,35 @@
+Bitte führe genau den folgenden Befehl mit deinem Befehlswerkzeug auf dem Server aus (so wie beim letzten Auftrag). Es geht nur um die Website tangokompass.de. Er legt nur eine neue Datei an (termine/.htaccess) und ändert keine vorhandene Datei. Die Haupt-.htaccess wird nicht verändert. Ändere den Befehl nicht, kürze ihn nicht und führe nichts anderes aus. Zeig mir danach die vollständige Ausgabe.
+
+python3 - <<'PY'
+import hashlib, os, sys, time, urllib.request
+URL = "https://raw.githubusercontent.com/rolandgirards-cmd/tangokompass-pakete/pakete/termine-server-2026-12-30/termine-htaccess.txt"
+W = os.path.expanduser("~/domains/tangokompass.de/public_html/")
+Z = W + "termine/.htaccess"
+def sha(b): return hashlib.sha256(b).hexdigest()
+d = urllib.request.urlopen(URL, timeout=60).read()
+if sha(d) != "596f3ea35f1da131f4d866865fddd41fc8682590cceb70c755e4408000bda940": sys.exit("ABBRUCH: Download stimmt nicht")
+with open(W + "tk-seite.php", "rb") as f:
+    if sha(f.read()) != "6c67823cea62d54a2907402006a67064f72e22fff2c246bd3360341677895b3b": sys.exit("ABBRUCH: tk-seite.php ist nicht der erwartete Stand. Nichts geaendert.")
+if os.path.exists(Z): sys.exit("ABBRUCH: gibt es schon: termine/.htaccess. Nichts geaendert.")
+with open(Z + ".neu", "wb") as f: f.write(d)
+os.chmod(Z + ".neu", 0o644)
+os.replace(Z + ".neu", Z)
+print("geschrieben:", Z, len(d), "Bytes")
+time.sleep(3)
+gut = True
+for p in ("", "stadt/berlin/", "stadt/marburg/", "land/deutschland/", "workshops-2027/", "sitemap.xml"):
+    try:
+        a = urllib.request.urlopen(urllib.request.Request("https://tangokompass.de/termine/" + p + "?probe=" + str(int(time.time())), headers={"User-Agent": "Mozilla/5.0"}), timeout=30)
+        t = a.read().decode("utf-8"); ok = a.status == 200 and ("</html>" in t or "</urlset>" in t)
+        if p == "stadt/berlin/": ok = ok and 'data-ende="2026-12-29"' not in t.split('id="kommend"')[1].split("</ul>")[0]
+        print("Probe:", p or "termine/", a.status, len(t), "ok" if ok else "FEHLER")
+    except Exception as e:
+        ok = False; print("Probe fehlgeschlagen:", p, e)
+    gut = gut and ok
+if not gut:
+    os.rename(Z, W + "termine/htaccess.aus.bak")
+    sys.exit("PROBE NICHT BESTANDEN: Umstellung wieder abgeschaltet, alles wie vorher.")
+print("FERTIG")
+PY
+
+Sonst bitte nichts ändern.
