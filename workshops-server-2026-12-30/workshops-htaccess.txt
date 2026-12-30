@@ -1,0 +1,9 @@
+# TangoKompass: vergangene Termine beim Ausliefern weglassen (tk-seite.php). Adressen bleiben gleich.
+# Abschalten: diese Datei umbenennen.
+RewriteEngine On
+# Regeln der Haupt-.htaccess gelten in diesem Ordner nicht mit, deshalb HTTPS hier noch einmal
+RewriteCond %{HTTPS} off
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$
+RewriteCond %{DOCUMENT_ROOT}/tk-seite.php -f
+RewriteRule ^((?:[a-z0-9-]+/)*)(?:index\.html)?$ /tk-seite.php [L]
