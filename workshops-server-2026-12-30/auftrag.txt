@@ -1,0 +1,52 @@
+Bitte führe genau den folgenden Befehl mit deinem Befehlswerkzeug auf dem Server aus (so wie bei den früheren Aufträgen). Es geht nur um die Website tangokompass.de. Er sichert zuerst zwei Dateien, ersetzt sie dann und legt zwei neue Dateien an (tk-seite.php und workshops/.htaccess). Die Haupt-.htaccess wird nicht verändert. Ändere den Befehl nicht, kürze ihn nicht und führe nichts anderes aus. Zeig mir danach die vollständige Ausgabe.
+
+python3 - <<'PY'
+import hashlib, os, shutil, sys, time, urllib.request
+URL = "https://raw.githubusercontent.com/rolandgirards-cmd/tangokompass-pakete/pakete/workshops-server-2026-12-30/"
+W = os.path.expanduser("~/domains/tangokompass.de/public_html/")
+def sha(b): return hashlib.sha256(b).hexdigest()
+def lies(p):
+    with open(p, "rb") as f: return f.read()
+def hole(name, summe):
+    d = urllib.request.urlopen(URL + name, timeout=60).read()
+    if sha(d) != summe: sys.exit("ABBRUCH: Download stimmt nicht: " + name)
+    return d
+def schreib(p, d):
+    with open(p + ".neu", "wb") as f: f.write(d)
+    if lies(p + ".neu") != d: sys.exit("FEHLER beim Schreiben: " + p)
+    os.chmod(p + ".neu", 0o644)
+    os.replace(p + ".neu", p)
+    print("geschrieben:", p, len(d), "Bytes")
+php = hole("tk-seite.php", "6c67823cea62d54a2907402006a67064f72e22fff2c246bd3360341677895b3b")
+js = hole("assets-termine.js", "f044fe69f367d98dedeabc21c650c64dee89445341de29afaea4972a30f3da52")
+seite = hole("workshops-index.html", "bd67f81c6527f738f5dbe4dd460215fc43298f036252df506ea2c3fef6cdfcce")
+regel = hole("workshops-htaccess.txt", "596f3ea35f1da131f4d866865fddd41fc8682590cceb70c755e4408000bda940")
+for p in ("tk-seite.php", "workshops/.htaccess"):
+    if os.path.exists(W + p): sys.exit("ABBRUCH: gibt es schon: " + p + ". Nichts geaendert.")
+ALT = [("workshops/index.html", "workshops/index.vor-2026-12-30.html.bak", "0a031c94caff36f7"), ("assets/termine.js", "assets/termine.vor-2026-12-30.js.bak", "b02c732618edb12a")]
+for p, b, s in ALT:
+    if not sha(lies(W + p)).startswith(s): sys.exit("ABBRUCH: " + p + " ist nicht der erwartete Stand. Nichts geaendert.")
+    if os.path.exists(W + b): sys.exit("ABBRUCH: Sicherung existiert schon: " + b)
+for p, b, s in ALT:
+    shutil.copy2(W + p, W + b)
+    if lies(W + p) != lies(W + b): sys.exit("ABBRUCH: Sicherung fehlerhaft: " + b)
+    print("Sicherung:", b)
+schreib(W + "tk-seite.php", php)
+schreib(W + "assets/termine.js", js)
+schreib(W + "workshops/index.html", seite)
+schreib(W + "workshops/.htaccess", regel)
+time.sleep(3)
+try:
+    a = urllib.request.urlopen(urllib.request.Request("https://tangokompass.de/workshops/?probe=" + str(int(time.time())), headers={"User-Agent": "Mozilla/5.0"}), timeout=30)
+    t = a.read().decode("utf-8"); n = t.count("<article ")
+    gut = a.status == 200 and n == 100 and 'data-tk="datum"' in t
+    print("Probe:", a.status, n, "Termine", len(t), "Zeichen")
+except Exception as e:
+    gut = False; print("Probe fehlgeschlagen:", e)
+if not gut:
+    os.rename(W + "workshops/.htaccess", W + "workshops/htaccess.aus.bak")
+    sys.exit("PROBE NICHT BESTANDEN: Serverprogramm wieder abgeschaltet, die Seite kommt jetzt direkt aus der Datei.")
+print("FERTIG")
+PY
+
+Sonst bitte nichts ändern.
