@@ -1,0 +1,41 @@
+Bitte führe genau den folgenden Befehl mit deinem Befehlswerkzeug auf dem Server aus (so wie bei den früheren Aufträgen). Es geht nur um die Website tangokompass.de. Er legt eine neue Seite an (ueber-uns/index.html), sichert dann index.html und sitemap.xml und ergänzt in beiden je einen Eintrag. Sonst wird nichts verändert. Ändere den Befehl nicht, kürze ihn nicht und führe nichts anderes aus. Zeig mir danach die vollständige Ausgabe.
+
+python3 - <<'PY'
+import hashlib, os, shutil, sys, time, urllib.request
+URL = "https://raw.githubusercontent.com/rolandgirards-cmd/tangokompass-pakete/pakete/ueber-uns-2026-12-30/index.html"
+W = os.path.expanduser("~/domains/tangokompass.de/public_html/")
+def lies(p):
+    with open(p, "rb") as f: return f.read()
+def schreib(p, d):
+    with open(p + ".neu", "wb") as f: f.write(d)
+    if lies(p + ".neu") != d: sys.exit("FEHLER beim Schreiben: " + p)
+    os.chmod(p + ".neu", 0o644)
+    os.replace(p + ".neu", p)
+    print("geschrieben:", p, len(d), "Bytes")
+seite = urllib.request.urlopen(URL, timeout=60).read()
+if hashlib.sha256(seite).hexdigest() != "ff4444a47806c1dabdccb5465c0f6ffa8691240aabe29d0d18cff1eff376d818": sys.exit("ABBRUCH: Download stimmt nicht. Nichts geaendert.")
+if os.path.exists(W + "ueber-uns"): sys.exit("ABBRUCH: ueber-uns gibt es schon. Nichts geaendert.")
+AEND = [
+ ("index.html", "index.vor-ueber-uns-2026-12-30.html.bak", b'<p class="footnav"><a href="/impressum.html">Impressum</a>', b'<p class="footnav"><a href="/ueber-uns/">\xc3\x9cber uns</a> <a href="/impressum.html">Impressum</a>'),
+ ("sitemap.xml", "sitemap.vor-ueber-uns-2026-12-30.xml.bak", b'</urlset>', b'<url><loc>https://tangokompass.de/ueber-uns/</loc><lastmod>2026-12-30</lastmod></url></urlset>'),
+]
+for p, b, alt, neu in AEND:
+    d = lies(W + p)
+    if d.count(alt) != 1 or b"/ueber-uns/" in d: sys.exit("ABBRUCH: " + p + " ist nicht der erwartete Stand. Nichts geaendert.")
+    if os.path.exists(W + b): sys.exit("ABBRUCH: Sicherung existiert schon: " + b)
+os.mkdir(W + "ueber-uns", 0o755)
+schreib(W + "ueber-uns/index.html", seite)
+for p, b, alt, neu in AEND:
+    shutil.copy2(W + p, W + b)
+    d = lies(W + b)
+    print("Sicherung:", b, len(d), "Bytes")
+    schreib(W + p, d.replace(alt, neu))
+time.sleep(3)
+for p in ("", "ueber-uns/", "sitemap.xml"):
+    a = urllib.request.urlopen(urllib.request.Request("https://tangokompass.de/" + p + "?probe=" + str(int(time.time())), headers={"User-Agent": "Mozilla/5.0"}), timeout=30)
+    t = a.read().decode("utf-8")
+    print("Probe:", p or "Startseite", a.status, len(t), "ok" if "/ueber-uns/" in t else "noch alt")
+print("FERTIG")
+PY
+
+Sonst bitte nichts ändern.
