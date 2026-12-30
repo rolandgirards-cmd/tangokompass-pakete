@@ -1,0 +1,32 @@
+Bitte führe genau den folgenden Befehl mit deinem Befehlswerkzeug auf dem Server aus (so wie bei den früheren Aufträgen). Es geht nur um die Website tangokompass.de. Er macht eine vorläufige Weiterleitung in der .htaccess dauerhaft (eine Zeile) und sichert die Datei vorher. Ändere den Befehl nicht, kürze ihn nicht und führe nichts anderes aus. Zeig mir danach die vollständige Ausgabe.
+
+python3 - <<'PY'
+import hashlib, os, shutil, sys, urllib.request
+URL = "https://raw.githubusercontent.com/rolandgirards-cmd/tangokompass-pakete/pakete/umzug-tango-marburg-2026-12-29/"
+W = os.path.expanduser("~/domains/tangokompass.de/public_html/")
+def sha(b): return hashlib.sha256(b).hexdigest()
+def lies(p):
+    with open(p, "rb") as f: return f.read()
+def hole(pfad, summe):
+    d = urllib.request.urlopen(URL + pfad, timeout=60).read()
+    if sha(d) != summe: sys.exit("ABBRUCH: Download stimmt nicht: " + pfad)
+    return d
+def schreib(p, d):
+    with open(p, "wb") as f: f.write(d)
+    if lies(p) != d: sys.exit("FEHLER beim Schreiben: " + p)
+    print("geschrieben:", p, len(d), "Bytes")
+def sichere(p, bak):
+    if os.path.exists(bak): sys.exit("ABBRUCH: Sicherung existiert schon: " + bak)
+    shutil.copy2(p, bak)
+    if lies(bak) != lies(p): sys.exit("ABBRUCH: Sicherung fehlerhaft: " + bak)
+    print("Sicherung:", bak)
+ALT = b"RewriteRule ^marburg(/.*)?$ https://tangokompass.de/tango-marburg/ [R=302,L]"
+NEU = b"RewriteRule ^marburg(/.*)?$ https://tangokompass.de/tango-marburg/ [R=301,L]"
+p = W + ".htaccess"
+if lies(p).count(ALT) != 1: sys.exit("ABBRUCH: Regel nicht genau einmal gefunden. Nichts geaendert.")
+sichere(p, p + ".vor-301-2026-12-30.bak")
+schreib(p, lies(p).replace(ALT, NEU))
+print("FERTIG")
+PY
+
+Sonst nichts ändern.

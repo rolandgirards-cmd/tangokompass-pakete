@@ -1,0 +1,28 @@
+# BEGIN Umzug tango-marburg.de (ganz oben in die vorhandene .htaccess)
+RewriteEngine On
+RewriteCond %{HTTP_HOST} ^(www\.)?tango-marburg\.de$ [NC]
+RewriteCond %{REQUEST_URI} !^/\.well-known/ [NC]
+RewriteCond %{REQUEST_URI} !^/robots\.txt$
+RewriteRule ^(impressum\.html|datenschutz\.html|img/roland-heike\.jpg)$ https://tangokompass.de/tango-marburg/$1 [R=301,L]
+RewriteCond %{HTTP_HOST} ^(www\.)?tango-marburg\.de$ [NC]
+RewriteCond %{REQUEST_URI} !^/\.well-known/ [NC]
+RewriteCond %{REQUEST_URI} !^/robots\.txt$
+RewriteRule ^ https://tangokompass.de/tango-marburg/ [R=301,L]
+# END Umzug tango-marburg.de
+RewriteEngine On
+RewriteCond %{HTTPS} off
+RewriteRule ^(.*)$ https://%{HTTP_HOST}/$1 [L,R=301]
+AddDefaultCharset UTF-8
+AddType font/woff2 .woff2
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType image/jpeg "access plus 1 year"
+  ExpiresByType font/woff2 "access plus 1 year"
+  ExpiresByType text/css "access plus 1 month"
+  ExpiresByType text/html "access plus 10 minutes"
+</IfModule>
+<IfModule mod_headers.c>
+  Header set X-Content-Type-Options "nosniff"
+  Header set Referrer-Policy "strict-origin-when-cross-origin"
+  Header set X-Frame-Options "SAMEORIGIN"
+</IfModule>
