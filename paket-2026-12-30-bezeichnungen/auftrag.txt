@@ -1,0 +1,19 @@
+Bitte spiele ein fertiges Website-Paket für tangokompass.de ein, so wie heute Mittag. Führe genau den folgenden Befehl mit deinem Befehlswerkzeug aus und ändere sonst nichts: keine PHP-Einstellungen, keine .htaccess, keine anderen Dateien. Ändere den Befehl nicht und kürze ihn nicht. Zeig mir danach die vollständige Ausgabe.
+
+set -e
+cd ~/domains/tangokompass.de
+BASIS=https://raw.githubusercontent.com/rolandgirards-cmd/tangokompass-pakete/280c63499391bdf481728169fe052714b48d17a0/paket-2026-12-30-bezeichnungen
+test ! -e sicherung-2026-12-30-vor-bezeichnungen.tar.gz
+mkdir -p paket-2026-12-30-b
+for f in paket.zip SHA256SUMS dateien.txt; do curl -fsSL -o paket-2026-12-30-b/$f "$BASIS/$f"; done
+echo "4c1f255b83b06bd6726649444ca92d1ced5a026c04424f6a5b3af69101f44d12  paket-2026-12-30-b/paket.zip" | sha256sum -c -
+echo "07709a2349b8e400bf47385c79a33d6445e029d980042666984588a4f4d50f3b  paket-2026-12-30-b/SHA256SUMS" | sha256sum -c -
+echo "1da30ffaea75065567507dfe93d9d387a4dc1855f05da0264d7320dc2266db2b  paket-2026-12-30-b/dateien.txt" | sha256sum -c -
+tar czf sicherung-2026-12-30-vor-bezeichnungen.tar.gz -C public_html -T paket-2026-12-30-b/dateien.txt
+tar tzf sicherung-2026-12-30-vor-bezeichnungen.tar.gz | wc -l
+unzip -oq paket-2026-12-30-b/paket.zip -d public_html
+cd public_html
+sha256sum -c --quiet ../paket-2026-12-30-b/SHA256SUMS && echo "ALLE 167 DATEIEN OK"
+ls -l workshops/.htaccess termine/.htaccess tk-seite.php
+
+Sonst bitte nichts ändern.
