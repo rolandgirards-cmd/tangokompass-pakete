@@ -1,0 +1,20 @@
+Bitte spiele ein fertiges Website-Paket für tangokompass.de ein, so wie am 24.12. Führe genau den folgenden Befehl mit deinem Befehlswerkzeug aus und ändere sonst nichts: keine PHP-Einstellungen, keine .htaccess, keine anderen Dateien. Ändere den Befehl nicht und kürze ihn nicht. Zeig mir danach die vollständige Ausgabe.
+
+set -e
+cd ~/domains/tangokompass.de
+BASIS=https://raw.githubusercontent.com/rolandgirards-cmd/tangokompass-pakete/bb5f5dc8489cbfe79b8a3af221cd0a2b02830393/paket-2026-12-30-koeln
+test ! -e sicherung-2026-12-30-vor-koeln.tar.gz
+mkdir -p paket-2026-12-30
+curl -fsSL -o paket-2026-12-30/paket.zip "$BASIS/paket.zip"
+curl -fsSL -o paket-2026-12-30/SHA256SUMS "$BASIS/SHA256SUMS"
+echo "57a1f57385bc1cc8fdf710ad696a4d33ffe261b5210748a134a8c36a6266de82  paket-2026-12-30/paket.zip" | sha256sum -c -
+echo "a9d0b4331834140b0a8965ff43fd5870d0b76b0146949dd1a73cf8454d35e51a  paket-2026-12-30/SHA256SUMS" | sha256sum -c -
+tar czf sicherung-2026-12-30-vor-koeln.tar.gz -C public_html termine lehrersuche data workshops lehrer kurse-milongas lehrende-a-z.html sitemap.xml
+tar tzf sicherung-2026-12-30-vor-koeln.tar.gz | wc -l
+ls -l sicherung-2026-12-30-vor-koeln.tar.gz
+unzip -oq paket-2026-12-30/paket.zip -d public_html
+cd public_html
+sha256sum -c --quiet ../paket-2026-12-30/SHA256SUMS && echo "ALLE 1219 DATEIEN OK"
+ls -l workshops/.htaccess termine/.htaccess tk-seite.php
+
+Sonst bitte nichts ändern.
