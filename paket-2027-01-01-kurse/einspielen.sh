@@ -13,7 +13,7 @@ curl -fsSL -o "$ORDNER/SHA256SUMS" "$BASIS/SHA256SUMS"
 echo "464fd5685735f4b0a87a8a89c1cc9cc97d0b17f6722082859b5a72a0ec034c99  $ORDNER/paket.zip" | sha256sum -c -
 echo "29ec5f3e07386fd7b8eba0aaa8cf2c4eddfb50d1aa06730beb7a9f1955539a2c  $ORDNER/SHA256SUMS" | sha256sum -c -
 cd public_html
-if sha256sum -c --quiet "../$ORDNER/SHA256SUMS" 2>/dev/null; then echo "Schon eingespielt, ALLE 3 DATEIEN OK"; exit 0; fi
+if sha256sum -c --quiet "../$ORDNER/SHA256SUMS" >/dev/null 2>&1; then echo "Schon eingespielt, ALLE 3 DATEIEN OK"; exit 0; fi
 echo "2/4 Bisherigen Stand pruefen und sichern"
 sha256sum -c - <<'ALT'
 d0f372af10f7839087cc8c2f1e70425abc67ffccd7f06d581f7e2809249d74d6  kurse-milongas/index.html
